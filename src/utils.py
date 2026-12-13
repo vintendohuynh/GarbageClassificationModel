@@ -1,12 +1,11 @@
-"""Utility functions for visualization, training metrics, and model evaluation.
+"""Utility functions for visualization, and training metrics.
 
 Extracted from evaluation code in GarbageMLModel_CS549 notebook (Cell 18).
 """
 
 import os
-from typing import Optional, Tuple
+from typing import Optional
 import matplotlib.pyplot as plt
-import numpy as np
 
 
 def plot_training_history(history, save_path: Optional[str] = None) -> None:
@@ -52,56 +51,3 @@ def plot_training_history(history, save_path: Optional[str] = None) -> None:
         plt.close(fig)
     else:
         plt.show()
-
-
-def evaluate_model_performance(
-    model,
-    val_generator,
-    save_cm_path: Optional[str] = None,
-) -> Tuple[Optional[np.ndarray], Optional[str]]:
-    """Evaluates model predictions on a generator and generates confusion matrix and report.
-
-    Args:
-        model: Trained tf.keras.Model.
-        val_generator: Data generator yielding (batch_x, batch_y).
-        save_cm_path: Optional file path to save the confusion matrix heatmap plot.
-
-    Returns:
-        tuple (confusion_matrix, classification_report_string)
-    """
-    try:
-        import seaborn as sns
-        from sklearn.metrics import classification_report, confusion_matrix
-    except ImportError:
-        print("Note: seaborn and scikit-learn are required to generate confusion matrix plots.")
-        return None, None
-
-    val_predictions = model.predict(val_generator)
-    predicted_classes = np.argmax(val_predictions, axis=1)
-    true_classes = val_generator.classes
-    class_labels = list(val_generator.class_indices.keys())
-
-    cm = confusion_matrix(true_classes, predicted_classes)
-    report = classification_report(true_classes, predicted_classes, target_names=class_labels)
-
-    if save_cm_path:
-        fig, ax = plt.subplots(figsize=(9, 7))
-        sns.heatmap(
-            cm,
-            annot=True,
-            fmt="d",
-            cmap="Blues",
-            xticklabels=class_labels,
-            yticklabels=class_labels,
-            ax=ax,
-        )
-        ax.set_title("Confusion Matrix", fontsize=13)
-        ax.set_xlabel("Predicted Class", fontsize=11)
-        ax.set_ylabel("True Class", fontsize=11)
-        plt.tight_layout()
-
-        os.makedirs(os.path.dirname(os.path.abspath(save_cm_path)), exist_ok=True)
-        plt.savefig(save_cm_path, dpi=200)
-        plt.close(fig)
-
-    return cm, report

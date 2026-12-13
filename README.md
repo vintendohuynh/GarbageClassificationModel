@@ -31,7 +31,7 @@ Trained on the [Kaggle Garbage Classification dataset](https://www.kaggle.com/da
 │   ├── predict.py      # Inference pipeline & CLI for single images or directories
 │   ├── explain.py      # Grad-CAM heatmap generation and visual overlay
 │   ├── benchmark.py    # Latency, parameter count, and throughput benchmarking suite
-│   └── utils.py        # Evaluation curves, confusion matrix, and reporting
+│   └── utils.py        # Training history plots
 ├── tests/              # Comprehensive pytest test suite (30 tests)
 ├── requirements.txt    # Project dependencies
 └── GarbageMLModel_CS549_cleaned.ipynb  # Original Colab notebook
